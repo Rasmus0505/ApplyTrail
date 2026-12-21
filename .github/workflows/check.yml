@@ -1,0 +1,24 @@
+name: Build and check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright-core install --with-deps chromium
+      - name: Select Playwright Chromium
+        run: |
+          node --input-type=module -e "import {chromium} from 'playwright-core'; console.log('TRAIL_BROWSER=' + chromium.executablePath())" >> "$GITHUB_ENV"
+      - run: npm run test:browser
+      - run: npm run test:extension
+      - run: npm run package

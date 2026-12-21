@@ -1,0 +1,41 @@
+{
+  "name": "applytrail",
+  "version": "1.1.0",
+  "private": true,
+  "description": "投迹 · 本地优先的求职与网申工作台",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Rasmus0505/ApplyTrail.git" },
+  "homepage": "https://github.com/Rasmus0505/ApplyTrail#readme",
+  "bugs": { "url": "https://github.com/Rasmus0505/ApplyTrail/issues" },
+  "type": "module",
+  "engines": { "node": ">=24.14" },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "dev": "vite",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:extension": "node tests/extension.mjs",
+    "package": "node scripts/package.mjs",
+    "campus": "node scripts/campus.mjs",
+    "test:live": "node tests/live.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.577.0",
+    "papaparse": "^5.5.3",
+    "pdfjs-dist": "^6.5.438",
+    "playwright-core": "1.61.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "5.9.3",
+    "vite": "^8.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>投迹 ApplyTrail</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><b>投迹 <span>ApplyTrail</span></b><a href="http://127.0.0.1:18691" target="_blank">打开工作台 ↗</a></header>
+<main>
+  <section id="pair"><h3>连接本机工作台</h3><p>前往「网申助手 → 连接扩展」，输入一次性配对码。重启服务后请重新连接。</p><input id="code" placeholder="8 位配对码" maxlength="8"><button id="connect">连接</button></section>
+  <section id="tools" hidden><div class="bar"><button id="scan">扫描当前表单</button><button id="clip" class="soft">收录岗位</button><button id="undo" class="soft">撤销填写</button></div>
+    <p id="site"></p><div id="rows"></div>
+    <section id="save" hidden><label>公司<input id="company"></label><label>岗位<input id="title"></label><label>地点<input id="city"></label><label>链接<input id="url"></label><label>岗位正文<textarea id="description" rows="6"></textarea></label><button id="bookmark">确认收藏</button></section>
+  </section>
+  <p role="status" id="status"></p><button id="fill" hidden>填写勾选项</button><footer>不覆盖已有内容 · 不提交申请</footer>
+</main><script src="engine.js"></script><script src="popup.js"></script></body></html>
